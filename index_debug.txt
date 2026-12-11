@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html data-theme="light" lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense &amp; Budget Visualizer</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Expense &amp; Budget Visualizer</h1>
+      <button id="theme-toggle">🌙 Dark Mode</button>
+    </header>
+    <main>
+      <section id="balance-section">
+      </section>
+      <section id="form-section">
+        <form id="transaction-form">
+          <label for="item-name">Item Name</label>
+          <input id="item-name" type="text" placeholder="e.g. Coffee" />
+
+          <label for="amount">Amount</label>
+          <input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" />
+
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="">-- Select category --</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Fun">Fun</option>
+          </select>
+
+          <p id="form-error" role="alert" aria-live="polite"></p>
+          <button type="submit">Add Transaction</button>
+        </form>
+      </section>
+      <section id="list-section">
+        <div id="sort-controls">
+          <label for="sort-select">Sort by:</label>
+          <select id="sort-select">
+            <option value="default">Date Added</option>
+            <option value="amount-asc">Amount ↑</option>
+            <option value="amount-desc">Amount ↓</option>
+            <option value="category-asc">Category A–Z</option>
+          </select>
+        </div>
+        <ul id="transaction-list"></ul>
+      </section>
+      <section id="chart-section">
+        <h3>Spending by Category</h3>
+        <canvas id="spending-chart"></canvas>
+        <p id="chart-empty-msg">No transactions yet.</p>
+      </section>
+      <section id="summary-section">
+        <h3>Monthly Summary</h3>
+        <ul id="monthly-summary-list"></ul>
+      </section>
+    </main>
+    <script src="js/script.js" defer></script>
+  </body>
+</html>
+
